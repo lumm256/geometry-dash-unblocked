@@ -73,15 +73,34 @@ const MarkdownRenderer = ({ content, className = '' }) => {
               {children}
             </em>
           ),
-          a: ({ href, children }) => (
-            <a
-              href={href}
-              className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+          a: ({ href, children }) => {
+            const isExternal = /^https?:\/\//i.test(href || '');
+            return (
+              <a
+                href={href}
+                className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline"
+                {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {children}
+              </a>
+            );
+          },
+          table: ({ children }) => (
+            <div className="overflow-x-auto my-4">
+              <table className="min-w-full text-sm border border-gray-200 dark:border-slate-600">
+                {children}
+              </table>
+            </div>
+          ),
+          th: ({ children }) => (
+            <th className="px-3 py-2 text-left font-semibold bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 text-gray-900 dark:text-white">
               {children}
-            </a>
+            </th>
+          ),
+          td: ({ children }) => (
+            <td className="px-3 py-2 align-top border border-gray-200 dark:border-slate-600 text-gray-700 dark:text-gray-300">
+              {children}
+            </td>
           ),
         }}
       >
