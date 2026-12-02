@@ -5,6 +5,7 @@ import Layout from '../components/Layout';
 import GamePlayer from '../components/GamePlayer';
 import { SidebarGameList } from '../components/GameCard';
 import { GameDescription } from '../components/Layout';
+import HomeGuide from '../components/HomeGuide';
 
 // 懒加载非首屏组件以减少初始bundle大小
 const GameGrid = lazy(() => import('../components/GameCard').then(module => ({ default: module.GameGrid })));
@@ -123,6 +124,8 @@ export default function HomePage() {
             allGamesCount={allGames.length}
           />
         </Suspense>
+
+        <HomeGuide />
       </div>
     </Layout>
   );

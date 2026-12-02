@@ -285,3 +285,11 @@ export const getMoreGamesForHomepage = (excludeGameIds = [], count = 12) => {
   
   return sorted.slice(0, count);
 }; 
+/**
+ * Internal URL for a game: its canonical path when it duplicates another page
+ * (e.g. the homepage), otherwise /games/<slug>/.
+ */
+export function getGameUrl(game) {
+  if (game?.canonicalPath) return game.canonicalPath;
+  return `/games/${game.slug}/`;
+}

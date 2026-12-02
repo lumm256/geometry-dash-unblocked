@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { formatPlayCount, formatRating, generateStarRating, getHomepageConfig } from '../utils/gameData';
+import { formatPlayCount, formatRating, generateStarRating, getHomepageConfig, getGameUrl } from '../utils/gameData';
 import { GAME_CARD_SIZES, TRANSITIONS } from '../constants/styles';
 import { getTemplateConfig } from '../utils/templateConfig';
 import { GameCardSkeleton, SidebarGameItemSkeleton, GameGridSkeleton } from './Skeleton';
@@ -58,7 +58,7 @@ const GameCard = ({
   const starRating = generateStarRating(game.rating);
 
   return (
-    <Link href={`/games/${game.slug}/`} className="block" data-game-slug={game.slug}>
+    <Link href={getGameUrl(game)} className="block" data-game-slug={game.slug}>
       <div 
         className={`game-card bg-white dark:bg-slate-800 ${config.container} ${TRANSITIONS.all} cursor-pointer ${TRANSITIONS.transform} ${className}`}
       >
@@ -295,7 +295,7 @@ const SidebarGameItem = ({ game }) => {
   }, [game.thumbnail, imageError]);
 
   return (
-    <Link href={`/games/${game.slug}/`} className="block">
+    <Link href={getGameUrl(game)} className="block">
       <div 
         className="sidebar-game-item flex items-center space-x-2 p-1.5 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer transition-colors lg:mb-0"
       >

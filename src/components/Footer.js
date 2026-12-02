@@ -32,13 +32,13 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="/category/google-games/" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  Google Games
+                <a href="/all-games/" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  All Games
                 </a>
               </li>
               <li>
-                <a href="/category/js13k-games/" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  JS13K Games
+                <a href="/blog/" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  Geometry Dash Guides
                 </a>
               </li>
               <li>

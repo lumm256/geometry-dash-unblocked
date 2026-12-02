@@ -165,7 +165,8 @@ export default function sitemap() {
   });
 
   // 动态游戏页面 - 基于游戏受欢迎程度和评分优化priority
-  const gamePages = games.map((game) => {
+  // Skip games whose canonical points elsewhere (e.g. duplicates of the homepage)
+  const gamePages = games.filter((game) => !game.canonicalPath).map((game) => {
     // 计算动态priority：基于评分、播放次数和是否为特色游戏
     let gamePriority = 0.7; // 基础priority
     

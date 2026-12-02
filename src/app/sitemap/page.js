@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getAllGames, getAllCategories } from '../../utils/gameData';
+import { getAllGames, getAllCategories, getGameUrl } from '../../utils/gameData';
 import { generatePageMetadata } from '../../utils/seoUtils';
 import blogData from '../../data/blog.json';
 const { blogPosts } = blogData;
@@ -188,7 +188,7 @@ export default function SitemapPage() {
                 {games.map((game, index) => (
                   <Link
                     key={index}
-                    href={`/games/${game.slug}/`}
+                    href={getGameUrl(game)}
                     className="block p-3 border border-gray-200 dark:border-slate-600 rounded-lg hover:border-purple-300 dark:hover:border-purple-500 hover:shadow-md transition-all duration-200 group"
                   >
                     <div className="flex items-center">

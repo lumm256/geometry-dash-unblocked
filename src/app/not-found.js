@@ -1,6 +1,6 @@
 import Layout from '../components/Layout';
 import Link from 'next/link';
-import { getFeaturedGames } from '../utils/gameData';
+import { getFeaturedGames, getGameUrl } from '../utils/gameData';
 import { generatePageMetadata } from '../utils/seoUtils';
 
 export const metadata = generatePageMetadata({
@@ -56,7 +56,7 @@ export default function NotFound() {
               {featuredGames.map((game) => (
                 <Link
                   key={game.id}
-                  href={`/games/${game.slug}/`}
+                  href={getGameUrl(game)}
                   className="group block"
                 >
                   <div className="bg-gray-50 dark:bg-slate-700 rounded-lg p-4 hover:bg-gray-100 dark:hover:bg-slate-600 transition-colors">

@@ -86,7 +86,8 @@ export const generateGamePageMetadata = (game) => {
   return generatePageMetadata({
     title: gameTitle,
     description: gameDescription,
-    path: `/games/${game.slug}`,
+    // canonicalPath lets a game page that duplicates another URL (e.g. the homepage) point its canonical there
+    path: game.canonicalPath || `/games/${game.slug}`,
   });
 };
 
